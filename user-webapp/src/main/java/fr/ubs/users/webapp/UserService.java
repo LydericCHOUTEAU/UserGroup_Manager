@@ -12,13 +12,14 @@ import java.util.List;
 
 public class UserService {
 
-    String DATA_RESOURCE = "C:\\Users\\lyder\\Documents\\BUT_2B\\R4.01\\User\\user-model\\src\\main\\resources\\data.json";
+    private final String dataResource = System.getProperty(
+            "data.file", System.getenv().getOrDefault("DATA_FILE", "../data.json"));
 
     public UserService() {
     }
 
     public List<User> findAllUsers() throws IOException {
-        File f = new File(DATA_RESOURCE);
+        File f = new File(dataResource);
         JSONFileReader reader = new JSONFileReader(f);
         return reader.getUsers();
     }
@@ -47,7 +48,7 @@ public class UserService {
     }
 
     public void saveUsers(List<User> users) throws IOException {
-        File f = new File(DATA_RESOURCE);
+        File f = new File(dataResource);
         List<Group> groups = new ArrayList<>();
         try {
             JSONFileReader reader = new JSONFileReader(f);

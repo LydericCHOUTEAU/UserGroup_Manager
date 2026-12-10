@@ -1,0 +1,26 @@
+# Maven and Java build output
+**/target/
+**/dependency-reduced-pom.xml
+*.class
+*.jar
+*.war
+
+# IDE and local Python environment
+.idea/
+*.iml
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local configuration and generated data
+.env
+.env.*
+!.env.example
+/data.json
+user-spring-boot/debug_out.json
+user-spring-boot/debug_output.json
+user-spring-boot/users_out.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -46,7 +46,7 @@ Depuis la racine :
 
 ```bash
 cd user-spring-boot
-mvn spring-boot:run -Dspring-boot.run.arguments=--data.file=./data.json
+mvn spring-boot:run -Dspring-boot.run.arguments=--data.file=../data.json
 ```
 
 L’API est disponible à `http://localhost:8080`. La documentation interactive OpenAPI est accessible sur [`/openapi/index.html`](http://localhost:8080/openapi/index.html). Pour les routes et les exemples de requêtes, consulter le [README de l’API](./user-spring-boot/README.md).
@@ -73,8 +73,8 @@ Les utilisateurs et les groupes sont conservés dans le même fichier JSON, avec
 }
 ```
 
-Avant de lancer les applications, vérifiez que leurs chemins de données pointent vers le fichier JSON voulu. Les configurations actuelles contiennent des chemins absolus propres à l’environnement de développement : `data.file` dans `user-spring-boot/src/main/resources/application.properties`, et `DATA_RESOURCE` dans les services de `user-webapp`.
+L’interface web et l’API utilisent par défaut `../data.json`, relatif au dossier depuis lequel chaque application est lancée. Vous pouvez choisir un autre emplacement avec la variable d’environnement `DATA_FILE` ou la propriété Java `data.file`. Le fichier local `/data.json` est ignoré par Git.
 
 ## Sécurité
 
-Ce projet est pédagogique et n’est pas prêt à être exposé en production. Les mots de passe sont stockés en clair dans le JSON, le filtre d’authentification de l’API ne constitue pas une protection réelle et l’endpoint de diagnostic peut révéler des informations sur les données. N’utilisez que des données fictives.
+Ce projet est pédagogique et n’est pas prêt à être exposé en production. Les mots de passe sont stockés en clair dans le JSON, aucune authentification n’est configurée et l’endpoint de diagnostic peut révéler des informations sur les données. N’utilisez que des données fictives.

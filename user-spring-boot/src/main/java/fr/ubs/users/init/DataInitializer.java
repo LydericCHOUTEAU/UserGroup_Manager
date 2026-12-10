@@ -12,8 +12,11 @@ import java.nio.file.Files;
 @Component
 public class DataInitializer implements CommandLineRunner {
 
-    @Value("${data.file}")
-    private String dataFilePath;
+    private final String dataFilePath;
+
+    public DataInitializer(@Value("${data.file}") String dataFilePath) {
+        this.dataFilePath = dataFilePath;
+    }
 
     @Override
     public void run(String... args) throws Exception {
@@ -22,12 +25,13 @@ public class DataInitializer implements CommandLineRunner {
             if (!f.exists()) {
                 File parent = f.getAbsoluteFile().getParentFile();
                 if (parent != null && !parent.exists()) parent.mkdirs();
-                f.createNewFile();
+                if (!f.createNewFile()) {
+                    return;
+                }
+                String json = "{\n  \"groups\": [],\n  \"users\": []\n}\n";
+                Files.writeString(f.toPath(), json, StandardCharsets.UTF_8);
+                System.out.println("DataInitializer: initialized data file at " + f.getAbsolutePath());
             }
-            // Reset to fully empty lists for deterministic checker runs.
-            String json = "{\n  \"groups\": [],\n  \"users\": []\n}\n";
-            Files.writeString(f.toPath(), json, StandardCharsets.UTF_8);
-            System.out.println("DataInitializer: initialized data file at " + f.getAbsolutePath());
         } catch (IOException e) {
             System.err.println("DataInitializer: cannot initialize data file: " + e);
         }

@@ -12,17 +12,18 @@ import java.util.List;
 
 public class GroupService {
 
-    private String DATA_RESOURCE = "C:\\Users\\lyder\\Documents\\BUT_2B\\R4.01\\User\\user-model\\src\\main\\resources\\data.json";
+    private String dataResource = System.getProperty(
+            "data.file", System.getenv().getOrDefault("DATA_FILE", "../data.json"));
 
     public GroupService() {
     }
 
     public GroupService(String file) {
-        this.DATA_RESOURCE = file;
+        this.dataResource = file;
     }
 
     public List<Group> findAllGroups() throws IOException {
-        File f = new File(DATA_RESOURCE);
+        File f = new File(dataResource);
         JSONFileReader reader = new JSONFileReader(f);
         return reader.getGroups();
     }
@@ -45,7 +46,7 @@ public class GroupService {
     }
 
     public void saveGroups(List<Group> groups) throws IOException {
-        File f = new File(DATA_RESOURCE);
+        File f = new File(dataResource);
         List<User> users = new ArrayList<>();
         try {
             JSONFileReader reader = new JSONFileReader(f);

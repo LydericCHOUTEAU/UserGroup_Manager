@@ -30,10 +30,10 @@ mvn install
 Puis, depuis le dossier `user-spring-boot`, démarrez l’application en choisissant un fichier de données accessible en écriture :
 
 ```bash
-mvn spring-boot:run -Dspring-boot.run.arguments=--data.file=./data.json
+mvn spring-boot:run -Dspring-boot.run.arguments=--data.file=../data.json
 ```
 
-L’API est alors disponible à l’adresse `http://localhost:8080`. Le chemin du fichier peut aussi être modifié dans `src/main/resources/application.properties`.
+L’API est alors disponible à l’adresse `http://localhost:8080`. Le chemin des données peut aussi être défini avec la variable `DATA_FILE` ou la propriété `data.file`.
 
 ## API
 
@@ -79,4 +79,4 @@ mvn test
 
 ## Sécurité et limites
 
-Ce projet est destiné à un contexte pédagogique et ne doit pas être exposé tel quel en production. Les mots de passe sont stockés dans le fichier JSON, le filtre d’authentification actuel ne constitue pas une authentification sécurisée et l’endpoint `/debug/info` peut révéler des informations sur le fichier de données. Utilisez uniquement des données fictives.
+Ce projet est destiné à un contexte pédagogique et ne doit pas être exposé tel quel en production. Les mots de passe sont stockés dans le fichier JSON, aucune authentification n’est configurée et l’endpoint `/debug/info` peut révéler des informations sur le fichier de données. Utilisez uniquement des données fictives.
