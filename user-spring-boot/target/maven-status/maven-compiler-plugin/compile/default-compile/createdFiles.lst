@@ -1,6 +1,0 @@
-fr\ubs\users\init\DataInitializer.class
-fr\ubs\users\security\SecurityConfiguration.class
-fr\ubs\users\controller\DebugController.class
-fr\ubs\users\UserApp.class
-fr\ubs\users\controller\GroupController.class
-fr\ubs\users\controller\UserController.class
