@@ -1,0 +1,64 @@
+<!-- xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+  <tabbox width="100%">
+    <tabs>
+      <tab label="Utilisateurs"/>
+      <tab label="Groupes"/>
+    </tabs>
+
+    <tabpanels>
+      <!-- Panel Utilisateurs -->
+      <tabpanel>
+        <window border="normal" title="Utilisateurs" width="100%"
+                viewModel="@id('vmUser') @init('fr.ubs.users.webapp.UserViewModel')">
+          <hlayout>
+            <textbox placeholder="Mot-clé..." width="300px" value="@bind(keyword)"/>
+            <button label="Rechercher" onClick="@command('search')"/>
+          </hlayout>
+          <listbox width="100%" model="@load(filteredUserList)" mold="paging" pageSize="20">
+            <listhead>
+              <listheader label="Login"/>
+              <listheader label="Description"/>
+              <listheader label="UID"/>
+              <listheader label="GID"/>
+            </listhead>
+            <template name="model" var="each">
+              <listitem>
+                <listcell label="@load(each.login)"/>
+                <listcell label="@load(each.description)"/>
+                <listcell label="@load(each.uid)"/>
+                <listcell label="@load(each.gid)"/>
+              </listitem>
+            </template>
+          </listbox>
+        </window>
+      </tabpanel>
+
+      <!-- Panel Groupes -->
+      <tabpanel>
+        <window border="normal" title="Groupes" width="100%"
+                viewModel="@id('vmGroup') @init('fr.ubs.users.webapp.GroupViewModel')">
+          <hlayout>
+            <textbox placeholder="Mot-clé..." width="300px" value="@bind(keyword)"/>
+            <button label="Rechercher" onClick="@command('search')"/>
+          </hlayout>
+          <listbox width="100%" model="@load(filteredGroupList)" mold="paging" pageSize="20">
+            <listhead>
+              <listheader label="Nom"/>
+              <listheader label="Description"/>
+              <listheader label="GID"/>
+            </listhead>
+            <template name="model" var="each">
+              <listitem>
+                <listcell label="@load(each.name)"/>
+                <listcell label="@load(each.description)"/>
+                <listcell label="@load(each.gid)"/>
+              </listitem>
+            </template>
+          </listbox>
+        </window>
+      </tabpanel>
+    </tabpanels>
+  </tabbox>
+</zk>
